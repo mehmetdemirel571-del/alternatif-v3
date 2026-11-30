@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ÇAKÜ Alternatif Enerji Topluluğu</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f8fa;
+    color: #263238;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* SAYFA KAYDIRMA İLERLEME ÇUBUĞU */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3.5px;
+    width: 0%;
+    background: linear-gradient(90deg, #ffc107, #00bfa5);
+    z-index: 300;
+    transition: width 0.1s linear;
+}
+
+/* ÜST LOGO ALANI */
+.top-logo {
+    background: #ffffff;
+    text-align: center;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e0e6ed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.top-logo-text {
+    text-align: left;
+}
+
+.top-logo-text strong {
+    display: block;
+    color: #092c3e;
+    font-size: 16px;
+}
+
+.top-logo-text span {
+    color: #087e75;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* MENÜ */
+header {
+    background: rgba(9, 44, 62, 0.97);
+    backdrop-filter: blur(8px);
+    padding: 15px 6%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.brand-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.logo h2 {
+    color: #ffc107;
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+.logo span {
+    color: #cfd8dc;
+    font-size: 12px;
+    display: block;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+nav a {
+    position: relative;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 500;
+    padding-bottom: 4px;
+    transition: color 0.2s;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: #ffc107;
+    transition: width 0.25s ease;
+}
+
+nav a:hover,
+nav a.active {
+    color: #ffc107;
+}
+
+nav a:hover::after,
+nav a.active::after {
+    width: 100%;
+}
+
+/* ANA SAYFA (HERO) */
+.hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 540px;
+    display: flex;
+    align-items: center;
+    padding: 65px 8% 85px;
+    background: linear-gradient(120deg, #092c3e, #087e75);
+    color: #ffffff;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 5;
+    max-width: 650px;
+}
+
+.hero-badge {
+    display: inline-block;
+    background: rgba(255, 193, 7, 0.16);
+    border: 1px solid rgba(255, 193, 7, 0.45);
+    color: #ffd54f;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+}
+
+.hero h1 {
+    font-size: 44px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 28px;
+    color: #eceff1;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.button {
+    display: inline-block;
+    background: #ffc107;
+    color: #092c3e;
+    padding: 13px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.button:hover {
+    background: #ffca28;
+    transform: translateY(-2px);
+}
+
+.button-outline {
+    display: inline-block;
+    background: transparent;
+    color: #ffffff;
+    padding: 12px 26px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    border: 1.5px solid rgba(255,255,255,0.55);
+    transition: 0.3s;
+    font-size: 15.5px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.button-outline:hover {
+    background: rgba(255,255,255,0.12);
+    border-color: #ffc107;
+    color: #ffc107;
+}
+
+/* RÜZGAR VE ENERJİ ANİMASYON SAHNESİ */
+.energy-scene {
+    position: absolute;
+    right: 4%;
+    top: 48%;
+    transform: translateY(-50%);
+    width: 420px;
+    height: 390px;
+    pointer-events: none;
+}
+
+.animated-logo {
+    position: absolute;
+    right: 92px;
+    top: 12px;
+    width: 130px;
+    height: 130px;
+    background: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.22);
+    animation: logoFloat 4.2s infinite ease-in-out;
+}
+
+.animated-logo::after {
+    content: "";
+    position: absolute;
+    inset: -7px;
+    border-radius: 50%;
+    border: 2px dashed rgba(255, 193, 7, 0.65);
+    animation: pulseRing 14s linear infinite;
+}
+
+@keyframes logoFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-14px); }
+}
+
+@keyframes pulseRing {
+    to { transform: rotate(360deg); }
+}
+
+.wind-streak {
+    position: absolute;
+    left: 20px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.55), rgba(255,255,255,0));
+    border-radius: 999px;
+    animation: windFlow 3.2s linear infinite;
+}
+
+.wind-1 { width: 95px; top: 115px; animation-delay: 0s; }
+.wind-2 { width: 125px; top: 165px; animation-delay: 1.1s; }
+.wind-3 { width: 85px; top: 215px; animation-delay: 2s; }
+
+@keyframes windFlow {
+    0% { transform: translateX(-30px); opacity: 0; }
+    30% { opacity: 0.85; }
+    100% { transform: translateX(270px); opacity: 0; }
+}
+
+.turbine {
+    position: absolute;
+    bottom: 0;
+    width: 100px;
+    height: 230px;
+}
+
+.turbine-one { left: 60px; }
+.turbine-two {
+    left: 240px;
+    transform: scale(0.75);
+    transform-origin: bottom;
+}
+
+.tower {
+    position: absolute;
+    bottom: 0;
+    left: 46px;
+    width: 8px;
+    height: 170px;
+    background: linear-gradient(180deg, #ffffff, #cfd8dc);
+    border-radius: 10px;
+}
+
+.hub-cap {
+    position: absolute;
+    left: 44px;
+    top: 44px;
+    width: 12px;
+    height: 12px;
+    background: #ffc107;
+    border-radius: 50%;
+    z-index: 3;
+}
+
+.blades {
+    position: absolute;
+    left: 50px;
+    top: 50px;
+    width: 12px;
+    height: 12px;
+    animation: rotateWind 3.4s linear infinite;
+    z-index: 2;
+}
+
+.turbine-two .blades {
+    animation-duration: 2.7s;
+}
+
+.blades span {
+    position: absolute;
+    left: -5px;
+    top: -75px;
+    width: 10px;
+    height: 78px;
+    background: #eaf5fa;
+    border-radius: 100% 100% 5px 5px;
+    transform-origin: 50% 75px;
+}
+
+.blades span:nth-child(2) { transform: rotate(120deg); }
+.blades span:nth-child(3) { transform: rotate(240deg); }
+
+@keyframes rotateWind {
+    to { transform: rotate(360deg); }
+}
+
+/* ODAK ALANLARI ÖZET ŞERİDİ */
+.highlights-strip {
+    max-width: 1060px;
+    margin: -38px auto 0;
+    padding: 0 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.highlights-grid {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 22px 24px;
+    box-shadow: 0 10px 28px rgba(9, 44, 62, 0.10);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+    text-align: center;
+    border-bottom: 3px solid #087e75;
+}
+
+.highlight-item strong {
+    display: block;
+    color: #092c3e;
+    font-size: 16.5px;
+    margin-bottom: 2px;
+}
+
+.highlight-item span {
+    color: #546e7a;
+    font-size: 13px;
+}
+
+/* GENEL BÖLÜMLER */
+.section {
+    padding: 72px 8%;
+    text-align: center;
+}
+
+.reveal {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.prepare-anim {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.section h2 {
+    color: #087e75;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.section > p {
+    max-width: 850px;
+    margin: 12px auto;
+    font-size: 16.5px;
+    color: #37474f;
+}
+
+.light {
+    background: #eaf2f3;
+}
+
+/* FİLTRE BUTONLARI */
+.filter-bar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.filter-btn {
+    background: #ffffff;
+    color: #092c3e;
+    border: 1px solid #cfd8dc;
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #087e75;
+    color: #ffffff;
+    border-color: #087e75;
+}
+
+/* KARTLAR */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    margin-top: 28px;
+}
+
+.card {
+    background: #ffffff;
+    padding: 28px 22px;
+    border-radius: 14px;
+    border-top: 3px solid transparent;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.card.hidden-card {
+    display: none;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 24px rgba(9, 44, 62, 0.11);
+    border-top-color: #087e75;
+}
+
+.card h3 {
+    color: #092c3e;
+    margin-bottom: 10px;
+    font-size: 19px;
+}
+
+.card p {
+    font-size: 14.5px;
+    color: #546e7a;
+}
+
+.symbol {
+    font-size: 38px;
+    margin-bottom: 12px;
+    transition: transform 0.25s ease;
+}
+
+.card:hover .symbol {
+    transform: scale(1.12);
+}
+
+/* ETKİLEŞİMLİ ENERJİ ODAK KUTUSU */
+.energy-simulator {
+    max-width: 820px;
+    margin: 30px auto 0;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 22px 24px;
+    box-shadow: 0 4px 16px rgba(9, 44, 62, 0.07);
+    border-left: 5px solid #ffc107;
+    text-align: left;
+}
+
+.sim-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.sim-tab {
+    background: #f0f5f7;
+    color: #092c3e;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+}
+
+.sim-tab.active {
+    background: #092c3e;
+    color: #ffc107;
+}
+
+.sim-detail {
+    color: #37474f;
+    font-size: 14.5px;
+}
+
+/* KARBON & ENERJİ TASARRUF HESAPLAYICI */
+.calc-box {
+    max-width: 820px;
+    margin: 26px auto 0;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(9, 44, 62, 0.07);
+    border-top: 3px solid #087e75;
+    text-align: left;
+}
+
+.calc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.calc-header strong {
+    color: #092c3e;
+    font-size: 16px;
+}
+
+.calc-badge {
+    background: #e0f2f1;
+    color: #087e75;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 14px;
+}
+
+.calc-range {
+    width: 100%;
+    accent-color: #087e75;
+    cursor: pointer;
+    margin: 8px 0 18px;
+}
+
+.calc-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+}
+
+.calc-metric {
+    background: #f5f9fa;
+    padding: 12px 14px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid #e0e8ec;
+}
+
+.calc-metric strong {
+    display: block;
+    color: #087e75;
+    font-size: 18px;
+}
+
+.calc-metric span {
+    font-size: 12.5px;
+    color: #546e7a;
+}
+
+/* PROJE ODAK BAŞLIKLARI */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
+    max-width: 980px;
+    margin: 28px auto 0;
+    text-align: left;
+}
+
+.project-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    border-bottom: 3px solid #ffc107;
+    transition: transform 0.25s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+}
+
+.project-tag {
+    display: inline-block;
+    background: #092c3e;
+    color: #ffc107;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.project-card h3 {
+    color: #092c3e;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.project-card p {
+    color: #546e7a;
+    font-size: 14px;
+}
+
+/* YOL HARİTASI / DÖNEM AKIŞI */
+.roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+    max-width: 920px;
+    margin: 28px auto 0;
+    text-align: left;
+}
+
+.roadmap-step {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    border-top: 3px solid #00bfa5;
+}
+
+.step-tag {
+    display: inline-block;
+    background: #e0f2f1;
+    color: #087e75;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+}
+
+.roadmap-step h3 {
+    color: #092c3e;
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.roadmap-step p {
+    color: #546e7a;
+    font-size: 14px;
+}
+
+/* DANIŞMAN KARTLARI */
+.advisors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    max-width: 780px;
+    margin: 25px auto 0;
+}
+
+.advisor-box {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 14px;
+    border-left: 5px solid #087e75;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.advisor-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.09);
+}
+
+.advisor-box h3 {
+    color: #092c3e;
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.advisor-box span {
+    color: #087e75;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* SIKÇA SORULAN SORULAR (AKORDEON) */
+.faq-list {
+    max-width: 780px;
+    margin: 30px auto 0;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.faq-item {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    overflow: hidden;
+    border: 1px solid #e0e8ec;
+}
+
+.faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 18px 22px;
+    text-align: left;
+    font-size: 16px;
+    font-weight: 600;
+    color: #092c3e;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-family: inherit;
+    transition: background 0.2s;
+}
+
+.faq-question:hover {
+    background: #f8fbfc;
+}
+
+.faq-icon {
+    color: #087e75;
+    font-size: 20px;
+    font-weight: bold;
+    transition: transform 0.25s ease;
+}
+
+.faq-item.active .faq-icon {
+    transform: rotate(45deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 22px;
+    color: #455a64;
+    font-size: 14.8px;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 220px;
+    padding: 0 22px 18px;
+}
+
+/* BAŞVURU FORMU VE TOPLULUK ÜYELİK KARTI */
+.join {
+    background: linear-gradient(120deg, #087e75, #092c3e);
+    color: #ffffff;
+}
+
+.join h2 {
+    color: #ffc107;
+}
+
+.join > p {
+    color: #eceff1;
+}
+
+.club-quick-panel {
+    max-width: 560px;
+    margin: 20px auto 0;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 193, 7, 0.45);
+    border-radius: 14px;
+    padding: 18px 22px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.club-quick-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.club-quick-top strong {
+    color: #ffd54f;
+    font-size: 16px;
+}
+
+.btn-instant-join {
+    background: #ffc107;
+    color: #092c3e;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 22px;
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.btn-instant-join:hover {
+    background: #ffca28;
+    transform: translateY(-1px);
+}
+
+.club-details-box {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 14px;
+    color: #eceff1;
+    display: none;
+}
+
+.club-details-box.open {
+    display: block;
+}
+
+.ubys-direct-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #ffc107;
+    font-weight: 700;
+    text-decoration: underline;
+    word-break: break-all;
+}
+
+.form-container {
+    max-width: 560px;
+    margin: 22px auto 0;
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 16px;
+    text-align: left;
+    color: #263238;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #092c3e;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #cfd8dc;
+    border-radius: 8px;
+    font-size: 14.5px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #087e75;
+    box-shadow: 0 0 0 3px rgba(8, 126, 117, 0.12);
+}
+
+.form-msg {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    display: none;
+    text-align: center;
+    font-weight: 600;
+}
+
+.form-msg.success {
+    background: #e8f5e9;
+    color: #2e7d32;
+    display: block;
+}
+
+/* İLETİŞİM ŞERİDİ */
+.contact-strip {
+    background: #092c3e;
+    color: #eceff1;
+    padding: 36px 8%;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.contact-grid {
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    text-align: left;
+}
+
+.contact-box h4 {
+    color: #ffc107;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.contact-box p {
+    font-size: 14px;
+    color: #cfd8dc;
+}
+
+/* ALT BİLGİ */
+footer {
+    background: #061e2b;
+    color: #cfd8dc;
+    text-align: center;
+    padding: 24px 15px;
+}
+
+footer p {
+    font-size: 14px;
+}
+
+.admin-trigger {
+    color: #78909c;
+    font-size: 12px;
+    cursor: pointer;
+    margin-top: 8px;
+    display: inline-block;
+    text-decoration: underline;
+}
+
+/* YUKARI ÇIK BUTONU */
+.scroll-top-btn {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #ffc107;
+    color: #092c3e;
+    border: none;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
+    transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease;
+    z-index: 150;
+}
+
+.scroll-top-btn.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.scroll-top-btn:hover {
+    background: #ffca28;
+}
+
+/* YÖNETİCİ PANELİ MODALI */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 200;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.65);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    max-width: 860px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    right: 18px;
+    top: 14px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #546e7a;
+}
+
+.admin-stats {
+    background: #f0f7f6;
+    border: 1px solid #cce3e0;
+    color: #092c3e;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.admin-search {
+    width: 100%;
+    padding: 9px 12px;
+    margin-top: 10px;
+    border: 1px solid #cfd8dc;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn-export {
+    padding: 8px 14px;
+    background: #087e75;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-json {
+    padding: 8px 14px;
+    background: #092c3e;
+    color: #ffc107;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-clear {
+    padding: 8px 14px;
+    background: #d32f2f;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-del-row {
+    padding: 4px 8px;
+    background: #ef5350;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.app-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 13.5px;
+}
+
+.app-table th, .app-table td {
+    border: 1px solid #cfd8dc;
+    padding: 8px 10px;
+    text-align: left;
+}
+
+.app-table th {
+    background: #092c3e;
+    color: #ffffff;
+}
+
+@media(max-width:900px) {
+    .energy-scene { opacity: 0.18; right: -100px; }
+}
+
+@media(max-width:650px) {
+    .navbar { flex-direction: column; }
+    nav { justify-content: center; gap: 10px; }
+    .hero h1 { font-size: 32px; }
+    .hero { padding-bottom: 65px; }
+    .highlights-strip { margin-top: -22px; }
+    .section { padding: 50px 5%; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- KAYDIRMA İLERLEME ÇUBUĞU -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ÜST LOGO -->
+<div class="top-logo">
+    <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ÇAKÜ Alternatif Enerji Soyut Hidrojen Logosu">
+        <circle cx="32" cy="32" r="29" fill="#092c3e"/>
+        <circle cx="32" cy="32" r="23" stroke="#00bfa5" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <path d="M32 15C25.5 23.2 21.5 28.4 21.5 34C21.5 39.9 26.2 44.5 32 44.5C37.8 44.5 42.5 39.9 42.5 34C42.5 28.4 38.5 23.2 32 15Z" fill="#00bfa5" fill-opacity="0.25" stroke="#ffc107" stroke-width="2.2"/>
+        <circle cx="28.5" cy="34" r="3.4" fill="#ffffff"/>
+        <circle cx="36.2" cy="34" r="2.6" fill="#ffc107"/>
+        <line x1="31.5" y1="34" x2="34" y2="34" stroke="#ffffff" stroke-width="1.8"/>
+    </svg>
+    <div class="top-logo-text">
+        <strong>ÇAKÜ Alternatif Enerji Topluluğu</strong>
+        <span>Hidrojen • Temiz Enerji • Dijital İnovasyon</span>
+    </div>
+</div>
+
+<!-- MENÜ -->
+<header>
+    <div class="navbar">
+        <div class="logo brand-title">
+            <div class="brand-badge">
+                <svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo">
+                    <path d="M32 14C25.5 22.2 21.5 27.6 21.5 33.5C21.5 39.6 26.2 44.5 32 44.5C37.8 44.5 42.5 39.6 42.5 33.5C42.5 27.6 38.5 22.2 32 14Z" fill="#087e75" fill-opacity="0.2" stroke="#092c3e" stroke-width="2.4"/>
+                    <circle cx="28.5" cy="33.5" r="3.2" fill="#087e75"/>
+                    <circle cx="36" cy="33.5" r="2.5" fill="#ffc107"/>
+                    <line x1="31.3" y1="33.5" x2="33.8" y2="33.5" stroke="#092c3e" stroke-width="1.8"/>
+                </svg>
+            </div>
+            <div>
+                <h2>ÇAKÜ Alternatif Enerji</h2>
+                <span>Çankırı Karatekin Üniversitesi</span>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#anasayfa" class="active">Ana Sayfa</a>
+            <a href="#amac">Topluluk Amacı</a>
+            <a href="#faaliyetler">Çalışma Alanları</a>
+            <a href="#projeler">Proje Konuları</a>
+            <a href="#yolharitasi">Çalışma Akışı</a>
+            <a href="#danismanlar">Danışmanlar</a>
+            <a href="#sss">SSS</a>
+            <a href="#basvuru" onclick="openClubAndJoin(event)">Üyelik Bilgileri</a>
+        </nav>
+    </div>
+</header>
+
+<!-- ANA SAYFA -->
+<section class="hero" id="anasayfa">
+    <div class="hero-content">
+        <span class="hero-badge">Çankırı Karatekin Üniversitesi Öğrenci Topluluğu</span>
+        <h1>Temiz Enerji ve Dijital İnovasyon</h1>
+        <p>Teorik bilgiyi pratiğe dönüştüren, araştıran ve üreten öğrenci topluluğu.</p>
+        <div class="hero-actions">
+            <a href="#basvuru" class="button" onclick="openClubAndJoin(event)">Üyelik Bilgileri ve Katıl</a>
+            <a href="#faaliyetler" class="button-outline">Çalışma Alanlarını İncele</a>
+        </div>
+    </div>
+
+    <div class="energy-scene">
+        <div class="wind-streak wind-1"></div>
+        <div class="wind-streak wind-2"></div>
+        <div class="wind-streak wind-3"></div>
+
+        <div class="animated-logo">
+            <svg width="86" height="86" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ÇAKÜ Soyut Hidrojen Logosu">
+                <circle cx="32" cy="32" r="27" stroke="#087e75" stroke-width="2.2"/>
+                <path d="M32 14C25.5 22.2 21.5 27.6 21.5 33.5C21.5 39.6 26.2 44.5 32 44.5C37.8 44.5 42.5 39.6 42.5 33.5C42.5 27.6 38.5 22.2 32 14Z" fill="#00bfa5" fill-opacity="0.22" stroke="#092c3e" stroke-width="2.3"/>
+                <circle cx="28.5" cy="33.5" r="3.4" fill="#092c3e"/>
+                <circle cx="36" cy="33.5" r="2.6" fill="#ffc107"/>
+                <line x1="31.5" y1="33.5" x2="34" y2="33.5" stroke="#092c3e" stroke-width="1.8"/>
+            </svg>
+        </div>
+
+        <div class="turbine turbine-one">
+            <div class="hub-cap"></div>
+            <div class="blades"><span></span><span></span><span></span></div>
+            <div class="tower"></div>
+        </div>
+        <div class="turbine turbine-two">
+            <div class="hub-cap"></div>
+            <div class="blades"><span></span><span></span><span></span></div>
+            <div class="tower"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ODAK ALANLARI ÖZET ŞERİDİ -->
+<div class="highlights-strip reveal">
+    <div class="highlights-grid">
+        <div class="highlight-item">
+            <strong>Temiz Enerji</strong>
+            <span>Güneş, Rüzgâr & Hidrojen</span>
+        </div>
+        <div class="highlight-item">
+            <strong>Dijital İnovasyon</strong>
+            <span>Yazılım & Akıllı İzleme</span>
+        </div>
+        <div class="highlight-item">
+            <strong>Uygulamalı Atölye</strong>
+            <span>Teknik Eğitim & Prototip</span>
+        </div>
+        <div class="highlight-item">
+            <strong>Sektör & Ar-Ge</strong>
+            <span>TÜBİTAK & Saha Gezileri</span>
+        </div>
+    </div>
+</div>
+
+<!-- TOPLULUK AMACI -->
+<section class="section reveal" id="amac">
+    <h2>Topluluk Amacımız</h2>
+    <p>
+        <strong>ÇAKÜ Alternatif Enerji Topluluğu</strong>, öğrencilerin yenilenebilir enerji teknolojileri, yazılım geliştirme ve dijital inovasyon alanlarında teorik bilgilerini pratiğe dönüştürmelerini amaçlamaktadır.
+    </p>
+    <p>
+        Teknik çalışmalar, eğitimler, atölyeler ve projeler aracılığıyla öğrencilerin araştırma ve üretme becerilerini geliştirmeyi hedeflemektedir.
+    </p>
+</section>
+
+<!-- ÇALIŞMA ALANLARI -->
+<section class="section light reveal" id="faaliyetler">
+    <h2>Faaliyet ve Çalışma Alanlarımız</h2>
+    <div class="filter-bar">
+        <button type="button" class="filter-btn active" onclick="filterCards('all', this)">Tümü</button>
+        <button type="button" class="filter-btn" onclick="filterCards('enerji', this)">Enerji & Ar-Ge</button>
+        <button type="button" class="filter-btn" onclick="filterCards('dijital', this)">Yazılım & Eğitim</button>
+    </div>
+
+    <div class="cards">
+        <div class="card" data-category="enerji">
+            <div class="symbol">⚡</div>
+            <h3>Yenilenebilir Enerji</h3>
+            <p>Güneş, rüzgâr ve hidrojen enerjisi sistemleri üzerine teknik incelemeler ve saha gezileri.</p>
+        </div>
+        <div class="card" data-category="dijital">
+            <div class="symbol">💻</div>
+            <h3>Yazılım ve İnovasyon</h3>
+            <p>Enerji verimliliği, veri izleme ve akıllı sistemler için yazılım geliştirme çalışmaları.</p>
+        </div>
+        <div class="card" data-category="dijital">
+            <div class="symbol">🛠️</div>
+            <h3>Eğitim ve Atölyeler</h3>
+            <p>Uygulamalı teknik eğitimler, prototip geliştirme atölyeleri ve sektörel söyleşiler.</p>
+        </div>
+        <div class="card" data-category="enerji">
+            <div class="symbol">🔬</div>
+            <h3>Ar-Ge ve Projeler</h3>
+            <p>TÜBİTAK ve sanayi iş birlikli proje geliştirme süreçlerinde aktif araştırma ve üretim.</p>
+        </div>
+    </div>
+
+    <!-- ENERJİ ODAK SEKMELERİ -->
+    <div class="energy-simulator">
+        <div class="sim-tabs">
+            <button type="button" class="sim-tab active" onclick="selectEnergyFocus('gunes', this)">Güneş (GES)</button>
+            <button type="button" class="sim-tab" onclick="selectEnergyFocus('ruzgar', this)">Rüzgâr (RES)</button>
+            <button type="button" class="sim-tab" onclick="selectEnergyFocus('hidrojen', this)">Yeşil Hidrojen</button>
+            <button type="button" class="sim-tab" onclick="selectEnergyFocus('yazilim', this)">Akıllı İzleme</button>
+        </div>
+        <div class="sim-detail" id="simDetailText">
+            <strong>Güneş Enerjisi Odak Noktası:</strong> Fotovoltaik panel verimliliği, güneş takip sistemleri ve otomatik aydınlatma/şarj prototipleri üzerinde uygulamalı çalışmalar yürütülür.
+        </div>
+    </div>
+
+    <!-- İNTERAKTİF TEMİZ ENERJİ ETKİ HESAPLAYICI -->
+    <div class="calc-box">
+        <div class="calc-header">
+            <strong>Temiz Enerji Etki Simülatörü (Günlük Tüketim Karşılığı)</strong>
+            <span class="calc-badge" id="kwhValueLabel">15 kWh / gün</span>
+        </div>
+        <input type="range" id="kwhRange" class="calc-range" min="5" max="100" value="15" oninput="updateEnergyCalc(this.value)">
+        <div class="calc-results">
+            <div class="calc-metric">
+                <strong id="annualKwhOut">5.475 kWh</strong>
+                <span>Yıllık Temiz Enerji Üretimi</span>
+            </div>
+            <div class="calc-metric">
+                <strong id="co2SavedOut">2.409 kg</strong>
+                <span>Önlenen Yıllık Karbon (CO₂)</span>
+            </div>
+            <div class="calc-metric">
+                <strong id="treeEqOut">110 Ağaç</strong>
+                <span>Yıllık Doğa Katkı Eşdeğeri</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROJE ODAK BAŞLIKLARI -->
+<section class="section reveal" id="projeler">
+    <h2>Öne Çıkan Proje Konularımız</h2>
+    <p>Öğrenci ekiplerimizle dönem içinde geliştirmeyi hedeflediğimiz uygulama ve Ar-Ge başlıkları.</p>
+    <div class="project-grid">
+        <div class="project-card">
+            <span class="project-tag">Güneş & Otomasyon</span>
+            <h3>Otonom Solar Aydınlatma ve Şarj Ünitesi</h3>
+            <p>Güneş enerjisiyle çalışan, sensör kontrollü akıllı aydınlatma ve mobil cihaz şarj prototipi.</p>
+        </div>
+        <div class="project-card">
+            <span class="project-tag">Hidrojen Teknolojisi</span>
+            <h3>Yeşil Hidrojen ve Yakıt Pili Uygulaması</h3>
+            <p>Elektroliz yöntemiyle hidrojen üretimi ve temiz enerji depolama sistemleri üzerine deneysel çalışmalar.</p>
+        </div>
+        <div class="project-card">
+            <span class="project-tag">Yazılım & Veri</span>
+            <h3>Akıllı Enerji Verimliliği İzleme Arayüzü</h3>
+            <p>Üretim ve tüketim verilerini anlık takip eden web tabanlı analiz ve raporlama yazılımı.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ÇALIŞMA AKIŞI / YOL HARİTASI -->
+<section class="section light reveal" id="yolharitasi">
+    <h2>Topluluk Çalışma Akışı</h2>
+    <div class="roadmap-grid">
+        <div class="roadmap-step">
+            <span class="step-tag">Adım 01</span>
+            <h3>Başvuru ve Oryantasyon</h3>
+            <p>İlgi alanınıza göre çalışma gruplarına dahil olun ve temel eğitim programlarına katılın.</p>
+        </div>
+        <div class="roadmap-step">
+            <span class="step-tag">Adım 02</span>
+            <h3>Atölye ve Saha Gezileri</h3>
+            <p>Teknik atölyelerde pratik yapın, tesis ve santral incelemeleriyle sektörü yerinde tanıyın.</p>
+        </div>
+        <div class="roadmap-step">
+            <span class="step-tag">Adım 03</span>
+            <h3>Proje ve Ar-Ge Üretimi</h3>
+            <p>Akademik danışman rehberliğinde prototip geliştirme ve TÜBİTAK proje süreçlerinde yer alın.</p>
+        </div>
+    </div>
+</section>
+
+<!-- AKADEMİK DANIŞMANLAR -->
+<section class="section reveal" id="danismanlar">
+    <h2>Akademik Danışmanlarımız</h2>
+    <div class="advisors-grid">
+        <div class="advisor-box">
+            <h3>Abdullah Yaman</h3>
+            <span>Topluluk Akademik Danışmanı • Çankırı Karatekin Üniversitesi</span>
+        </div>
+        <div class="advisor-box">
+            <h3>Hüdayi Hoca</h3>
+            <span>Topluluk Akademik Danışmanı • Çankırı Karatekin Üniversitesi</span>
+        </div>
+    </div>
+</section>
+
+<!-- SIKÇA SORULAN SORULAR -->
+<section class="section light reveal" id="sss">
+    <h2>Sıkça Sorulan Sorular</h2>
+    <div class="faq-list">
+        <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                <span>Topluluğa hangi bölümlerden öğrenciler katılabilir?</span>
+                <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+                Çankırı Karatekin Üniversitesi bünyesindeki tüm ön lisans, lisans ve lisansüstü programlardan yenilenebilir enerji, yazılım ve teknolojiye ilgi duyan her öğrenci topluluğumuza katılabilir.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                <span>Katılmak için önceden teknik bilgiye sahip olmam gerekiyor mu?</span>
+                <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+                Hayır. Düzenlediğimiz temel eğitimler, uygulamalı atölyeler ve takım çalışmaları sayesinde sıfırdan başlayarak proje süreçlerine dahil olabilirsiniz.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                <span>TÜBİTAK projeleri ve teknik saha gezilerinde nasıl yer alabilirim?</span>
+                <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+                Üyelik başvurunuzun ardından ilgi alanınıza göre proje ve organizasyon ekiplerine dahil edilerek planlanan enerji santrali ziyaretleri ve Ar-Ge başvurularında aktif görev alabilirsiniz.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+                <span>Topluluk üyeliği ücretli mi?</span>
+                <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+                Hayır, öğrenci topluluğumuza üyelik tamamen ücretsizdir.
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ÜYELİK BİLGİLERİ VE BAŞVURU FORMU -->
+<section class="section join reveal" id="basvuru">
+    <h2>Üyelik Bilgileri ve Başvuru Formu</h2>
+    <p>Üyelik bilgilerine tıkladığınızda ÇAKÜ Alternatif Enerji Topluluğu açılır, direkt üye kaydınız yapılır ve UBYS topluluk sayfasına yönlendirilirsiniz.</p>
+
+    <div class="club-quick-panel" id="clubQuickPanel" onclick="handleClubInfoClick(event)">
+        <div class="club-quick-top">
+            <strong>ÇAKÜ Alternatif Enerji Topluluğu • Üyelik Bilgileri</strong>
+            <button type="button" class="btn-instant-join" onclick="event.stopPropagation(); triggerDirectClubJoin(true)">Direkt Üye Ol & UBYS'ye Git</button>
+        </div>
+        <div class="club-details-box" id="clubDetailsBox">
+            <p><strong>Topluluk:</strong> ÇAKÜ Alternatif Enerji Topluluğu (Çankırı Karatekin Üniversitesi)</p>
+            <p><strong>Odak Alanları:</strong> Yenilenebilir Enerji, Yeşil Hidrojen, Yazılım & Dijital İnovasyon, Ar-Ge</p>
+            <p><strong>Akademik Danışmanlar:</strong> Abdullah Yaman & Hüdayi Hoca</p>
+            <p id="directJoinStatus" style="margin-top:6px; color:#ffd54f; font-weight:600;"></p>
+            <a id="ubysDirectLink" class="ubys-direct-link" href="https://ubys.karatekin.edu.tr/SKS/SksManagement/Communities/AllCommunities" target="_blank" rel="noopener noreferrer">
+                https://ubys.karatekin.edu.tr/SKS/SksManagement/Communities/AllCommunities
+            </a>
+        </div>
+    </div>
+
+    <div class="form-container">
+        <form id="memberForm">
+            <div class="form-group">
+                <label for="fullName">Ad Soyad *</label>
+                <input type="text" id="fullName" required placeholder="Adınız ve Soyadınız">
+            </div>
+
+            <div class="form-group">
+                <label for="studentNo">Öğrenci Numarası *</label>
+                <input type="text" id="studentNo" required placeholder="Örn: 260000000">
+            </div>
+
+            <div class="form-group">
+                <label for="degreeLevel">Eğitim Düzeyi *</label>
+                <select id="degreeLevel" required>
+                    <option value="">Seçiniz...</option>
+                    <option value="Ön Lisans">Ön Lisans</option>
+                    <option value="Lisans">Lisans</option>
+                    <option value="Lisansüstü">Lisansüstü</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="department">Bölüm / Program *</label>
+                <input type="text" id="department" required placeholder="Örn: Alternatif Enerji Kaynakları Teknolojisi">
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Telefon Numarası *</label>
+                <input type="tel" id="phone" required placeholder="05XX XXX XX XX">
+            </div>
+
+            <div class="form-group">
+                <label for="interest">İlgi Alanı</label>
+                <select id="interest">
+                    <option value="Yenilenebilir Enerji Sistemleri">Yenilenebilir Enerji Sistemleri</option>
+                    <option value="Yazılım ve Dijital İnovasyon">Yazılım ve Dijital İnovasyon</option>
+                    <option value="Proje ve Ar-Ge Çalışmaları">Proje ve Ar-Ge Çalışmaları</option>
+                    <option value="Eğitim ve Organizasyon">Eğitim ve Organizasyon</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="note">Kısa Not / Proje Fikri (İsteğe Bağlı)</label>
+                <textarea id="note" rows="2" placeholder="İlgilendiğiniz konular veya eklemek istediğiniz not..."></textarea>
+            </div>
+
+            <button type="submit" class="button" style="width:100%;">Başvuruyu Gönder ve UBYS Topluluğuna Git</button>
+            <div id="formFeedback" class="form-msg"></div>
+        </form>
+    </div>
+</section>
+
+<!-- İLETİŞİM ŞERİDİ -->
+<div class="contact-strip">
+    <div class="contact-grid">
+        <div class="contact-box">
+            <h4>Kurum & Yerleşke</h4>
+            <p>Çankırı Karatekin Üniversitesi • Sağlık, Kültür ve Spor Daire Başkanlığı Bünyesinde Öğrenci Topluluğu</p>
+        </div>
+        <div class="contact-box">
+            <h4>Odak Teknolojiler</h4>
+            <p>Güneş Enerjisi, Rüzgâr Enerjisi, Yeşil Hidrojen, Gömülü Sistemler ve Enerji Yazılımları</p>
+        </div>
+        <div class="contact-box">
+            <h4>Katılım ve UBYS</h4>
+            <p>Üyelik kaydınızla birlikte <a href="https://ubys.karatekin.edu.tr/SKS/SksManagement/Communities/AllCommunities" target="_blank" rel="noopener noreferrer" style="color:#ffc107;">ÇAKÜ UBYS Topluluklar</a> sayfasına erişebilirsiniz.</p>
+        </div>
+    </div>
+</div>
+
+<!-- ALT BİLGİ -->
+<footer>
+    <p>© 2026 ÇAKÜ Alternatif Enerji Topluluğu - Tüm Hakları Saklıdır.</p>
+    <span class="admin-trigger" onclick="openAdminPanel()">Yönetici Girişi</span>
+</footer>
+
+<!-- YUKARI ÇIK BUTONU -->
+<button class="scroll-top-btn" id="scrollTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Yukarı Çık">↑</button>
+
+<!-- YÖNETİCİ BAŞVURU GÖRÜNTÜLEME PANELİ (Sadece Şifre ile Açılır) -->
+<div class="modal" id="adminModal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeAdminPanel()">×</span>
+        <h3 style="color:#092c3e;">Gelen Üyelik Başvuruları <span id="appCountBadge" style="font-size:14px; color:#087e75;"></span></h3>
+        <div id="adminStatsArea" class="admin-stats"></div>
+        <input type="text" id="adminSearchInput" class="admin-search" placeholder="Ad soyad, öğrenci no veya bölüm ile ara..." oninput="renderApplications()">
+        <div id="adminListArea"></div>
+        <div class="admin-actions">
+            <button class="btn-export" onclick="exportApplicationsCSV()">Excel (CSV) İndir</button>
+            <button class="btn-json" onclick="exportApplicationsJSON()">JSON Yedek İndir</button>
+            <button class="btn-clear" onclick="clearApplications()">Kayıtları Temizle</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'caku_aet_basvurular';
+const DRAFT_KEY = 'caku_aet_form_taslak';
+const UBYS_COMMUNITIES_URL = 'https://ubys.karatekin.edu.tr/SKS/SksManagement/Communities/AllCommunities';
+
+const ENERGY_FOCUS_INFO = {
+    gunes: "<strong>Güneş Enerjisi Odak Noktası:</strong> Fotovoltaik panel verimliliği, güneş takip sistemleri ve otomatik aydınlatma/şarj prototipleri üzerinde uygulamalı çalışmalar yürütülür.",
+    ruzgar: "<strong>Rüzgâr Enerjisi Odak Noktası:</strong> Türbin aerodinamiği, rüzgâr potansiyeli değerlendirmeleri ve saha incelemeleri ile temiz elektrik üretimi incelenir.",
+    hidrojen: "<strong>Yeşil Hidrojen Odak Noktası:</strong> Yenilenebilir kaynaklardan hidrojen üretimi, yakıt hücreleri ve sürdürülebilir enerji depolama çözümleri araştırılır.",
+    yazilim: "<strong>Akıllı İzleme ve Yazılım:</strong> Sensör verisi toplama, enerji verimliliği analizi ve dijital izleme arayüzleri geliştirilir."
+};
+
+function safeGetApplications() {
+    try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    } catch (err) {
+        return [];
+    }
+}
+
+function safeSaveApplications(list) {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    } catch (err) {
+        // Kısıtlı ortamlarda sessizce geç
+    }
+}
+
+function safeClearApplications() {
+    try {
+        localStorage.removeItem(STORAGE_KEY);
+    } catch (err) {
+        // Kısıtlı ortamlarda sessizce geç
+    }
+}
+
+function saveFormDraft() {
+    try {
+        const draft = {
+            fullName: document.getElementById('fullName').value,
+            studentNo: document.getElementById('studentNo').value,
+            degreeLevel: document.getElementById('degreeLevel').value,
+            department: document.getElementById('department').value,
+            phone: document.getElementById('phone').value,
+            interest: document.getElementById('interest').value,
+            note: document.getElementById('note').value
+        };
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    } catch (err) {
+        // Sessizce geç
+    }
+}
+
+function loadFormDraft() {
+    try {
+        const raw = localStorage.getItem(DRAFT_KEY);
+        if (!raw) return;
+        const draft = JSON.parse(raw);
+        if (draft.fullName) document.getElementById('fullName').value = draft.fullName;
+        if (draft.studentNo) document.getElementById('studentNo').value = draft.studentNo;
+        if (draft.degreeLevel) document.getElementById('degreeLevel').value = draft.degreeLevel;
+        if (draft.department) document.getElementById('department').value = draft.department;
+        if (draft.phone) document.getElementById('phone').value = draft.phone;
+        if (draft.interest) document.getElementById('interest').value = draft.interest;
+        if (draft.note) document.getElementById('note').value = draft.note;
+    } catch (err) {
+        // Sessizce geç
+    }
+}
+
+function clearFormDraft() {
+    try {
+        localStorage.removeItem(DRAFT_KEY);
+    } catch (err) {
+        // Sessizce geç
+    }
+}
+
+function redirectToUbysCommunities() {
+    setTimeout(() => {
+        window.location.href = UBYS_COMMUNITIES_URL;
+    }, 350);
+}
+
+// Topluluk Açılışı ve Direkt Üyelik Kaydı
+function recordMemberEntry(entry, shouldRedirect = false) {
+    const applications = safeGetApplications();
+    applications.push(entry);
+    safeSaveApplications(applications);
+    clearFormDraft();
+
+    const feedback = document.getElementById('formFeedback');
+    feedback.textContent = "ÇAKÜ Alternatif Enerji Topluluğu üyeliğiniz oluşturuldu (" + entry.name + "). UBYS topluluk sayfasına aktarılıyorsunuz...";
+    feedback.className = "form-msg success";
+
+    if (shouldRedirect) {
+        redirectToUbysCommunities();
+    } else {
+        setTimeout(() => {
+            feedback.style.display = 'none';
+            feedback.className = "form-msg";
+        }, 5000);
+    }
+}
+
+function triggerDirectClubJoin(shouldRedirect = true) {
+    const detailsBox = document.getElementById('clubDetailsBox');
+    detailsBox.classList.add('open');
+
+    const nameVal = document.getElementById('fullName').value.trim() || "Topluluk Üyesi";
+    const studentNoVal = document.getElementById('studentNo').value.trim() || "Hızlı Üyelik";
+    const degreeVal = document.getElementById('degreeLevel').value || "Ön Lisans";
+    const deptVal = document.getElementById('department').value.trim() || "Alternatif Enerji Kaynakları Teknolojisi";
+    const phoneVal = document.getElementById('phone').value.trim() || "Belirtilmedi";
+    const interestVal = document.getElementById('interest').value || "Yenilenebilir Enerji Sistemleri";
+    const noteVal = document.getElementById('note').value.trim() || "Üyelik bilgileri üzerinden direkt UBYS topluluk katılımı";
+
+    recordMemberEntry({
+        name: nameVal,
+        studentNo: studentNoVal,
+        degree: degreeVal,
+        department: deptVal,
+        phone: phoneVal,
+        interest: interestVal,
+        note: noteVal,
+        date: new Date().toLocaleDateString('tr-TR')
+    }, shouldRedirect);
+
+    const statusEl = document.getElementById('directJoinStatus');
+    statusEl.textContent = "✓ ÇAKÜ Alternatif Enerji Topluluğu açıldı, direkt üye kaydınız eklendi ve UBYS yönlendirmesi başlatıldı.";
+}
+
+function handleClubInfoClick(event) {
+    if (event.target && event.target.closest('a')) return;
+    document.getElementById('clubDetailsBox').classList.add('open');
+    triggerDirectClubJoin(true);
+}
+
+function openClubAndJoin(event) {
+    if (event) event.preventDefault();
+    const section = document.getElementById('basvuru');
+    if (section) {
+        section.classList.add('visible');
+        section.scrollIntoView({ behavior: 'smooth' });
+    }
+    triggerDirectClubJoin(true);
+}
+
+// Temiz Enerji Hesaplayıcı
+function updateEnergyCalc(dailyKwh) {
+    const kwh = Number(dailyKwh) || 15;
+    const annualKwh = kwh * 365;
+    const co2Kg = Math.round(annualKwh * 0.44);
+    const trees = Math.max(1, Math.round(co2Kg / 22));
+
+    document.getElementById('kwhValueLabel').textContent = kwh + ' kWh / gün';
+    document.getElementById('annualKwhOut').textContent = annualKwh.toLocaleString('tr-TR') + ' kWh';
+    document.getElementById('co2SavedOut').textContent = co2Kg.toLocaleString('tr-TR') + ' kg';
+    document.getElementById('treeEqOut').textContent = trees.toLocaleString('tr-TR') + ' Ağaç';
+}
+
+// Çalışma Alanları Filtreleme
+function filterCards(category, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+
+    document.querySelectorAll('#faaliyetler .card').forEach(card => {
+        const cardCat = card.getAttribute('data-category');
+        if (category === 'all' || cardCat === category) {
+            card.classList.remove('hidden-card');
+        } else {
+            card.classList.add('hidden-card');
+        }
+    });
+}
+
+// Enerji Odak Sekmeleri
+function selectEnergyFocus(key, btn) {
+    document.querySelectorAll('.sim-tab').forEach(t => t.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    const detailEl = document.getElementById('simDetailText');
+    if (detailEl && ENERGY_FOCUS_INFO[key]) {
+        detailEl.innerHTML = ENERGY_FOCUS_INFO[key];
+    }
+}
+
+// SSS Akordeon Aç/Kapat
+function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const isActive = item.classList.contains('active');
+    document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+    if (!isActive) {
+        item.classList.add('active');
+    }
+}
+
+// Aktif Menü Bağlantısını Güncelleme
+function updateActiveNavLink() {
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a');
+    let currentId = 'anasayfa';
+
+    sections.forEach(sec => {
+        const top = sec.offsetTop - 130;
+        if (window.scrollY >= top) {
+            currentId = sec.getAttribute('id');
+        }
+    });
+
+    navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+    });
+}
+
+// Sayfa Kaydırma İlerleme Çubuğu ve Yukarı Çık Butonu
+window.addEventListener('scroll', function() {
+    const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+    document.getElementById('scrollProgress').style.width = scrolled + '%';
+
+    const topBtn = document.getElementById('scrollTopBtn');
+    if (winScroll > 350) {
+        topBtn.classList.add('show');
+    } else {
+        topBtn.classList.remove('show');
+    }
+
+    updateActiveNavLink();
+});
+
+// Bölümlerin Sayfa Kaydırıldıkça Yumuşak Görünmesi
+const revealSections = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+    revealSections.forEach(sec => sec.classList.add('prepare-anim'));
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08 });
+
+    revealSections.forEach(section => revealObserver.observe(section));
+}
+
+// Form Taslağı Dinleyicileri
+const memberForm = document.getElementById('memberForm');
+memberForm.querySelectorAll('input, select, textarea').forEach(el => {
+    el.addEventListener('input', saveFormDraft);
+    el.addEventListener('change', saveFormDraft);
+});
+loadFormDraft();
+updateEnergyCalc(15);
+
+// Başvuru Formu Kayıt İşlemi ve Direkt UBYS Yönlendirmesi
+memberForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const application = {
+        name: document.getElementById('fullName').value.trim(),
+        studentNo: document.getElementById('studentNo').value.trim(),
+        degree: document.getElementById('degreeLevel').value,
+        department: document.getElementById('department').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        interest: document.getElementById('interest').value,
+        note: document.getElementById('note').value.trim(),
+        date: new Date().toLocaleDateString('tr-TR')
+    };
+
+    document.getElementById('clubDetailsBox').classList.add('open');
+    document.getElementById('directJoinStatus').textContent = "✓ Üyeliğiniz başarıyla tamamlandı (" + application.name + "). UBYS topluluk sayfasına aktarılıyorsunuz...";
+    recordMemberEntry(application, true);
+    this.reset();
+});
+
+// Yönetici Paneli (Şifre: caku2026)
+function openAdminPanel() {
+    const pass = prompt("Yönetici şifresini giriniz:");
+    if (pass === "caku2026") {
+        document.getElementById('adminSearchInput').value = '';
+        renderApplications();
+        document.getElementById('adminModal').style.display = 'flex';
+    } else if (pass !== null) {
+        alert("Hatalı şifre!");
+    }
+}
+
+function closeAdminPanel() {
+    document.getElementById('adminModal').style.display = 'none';
+}
+
+function escapeText(str) {
+    const div = document.createElement('div');
+    div.textContent = str || '';
+    return div.innerHTML;
+}
+
+function deleteApplicationAt(index) {
+    const applications = safeGetApplications();
+    if (index < 0 || index >= applications.length) return;
+    if (confirm("Bu başvuru kaydını silmek istediğinize emin misiniz?")) {
+        applications.splice(index, 1);
+        safeSaveApplications(applications);
+        renderApplications();
+    }
+}
+
+function renderApplications() {
+    const applications = safeGetApplications();
+    const query = (document.getElementById('adminSearchInput').value || '').trim().toLowerCase();
+    const container = document.getElementById('adminListArea');
+    const countBadge = document.getElementById('appCountBadge');
+    const statsArea = document.getElementById('adminStatsArea');
+
+    countBadge.textContent = `(${applications.length} Kayıt)`;
+
+    const countsByInterest = {};
+    applications.forEach(a => {
+        const key = a.interest || 'Belirtilmemiş';
+        countsByInterest[key] = (countsByInterest[key] || 0) + 1;
+    });
+
+    const summaryEntries = Object.entries(countsByInterest);
+    statsArea.textContent = summaryEntries.length > 0
+        ? "Alan Dağılımı: " + summaryEntries.map(([k, v]) => `${k} (${v})`).join(" • ")
+        : "Henüz başvuru dağılımı oluşmadı.";
+
+    const indexed = applications
+        .map((app, idx) => ({ app, idx }))
+        .filter(({ app }) => {
+            if (!query) return true;
+            return [app.name, app.studentNo, app.department, app.interest, app.note]
+                .some(field => String(field || '').toLowerCase().includes(query));
+        });
+
+    if (indexed.length === 0) {
+        container.innerHTML = "<p style='margin-top:15px; color:#546e7a;'>Eşleşen kayıt bulunmuyor.</p>";
+        return;
+    }
+
+    let html = `<table class="app-table">
+        <tr>
+            <th>Ad Soyad</th>
+            <th>Öğrenci No</th>
+            <th>Düzey</th>
+            <th>Bölüm</th>
+            <th>Telefon</th>
+            <th>İlgi Alanı</th>
+            <th>Not</th>
+            <th>Tarih</th>
+            <th>İşlem</th>
+        </tr>`;
+
+    indexed.forEach(({ app, idx }) => {
+        html += `<tr>
+            <td>${escapeText(app.name)}</td>
+            <td>${escapeText(app.studentNo)}</td>
+            <td>${escapeText(app.degree)}</td>
+            <td>${escapeText(app.department)}</td>
+            <td>${escapeText(app.phone)}</td>
+            <td>${escapeText(app.interest)}</td>
+            <td>${escapeText(app.note || '-')}</td>
+            <td>${escapeText(app.date)}</td>
+            <td><button type="button" class="btn-del-row" onclick="deleteApplicationAt(${idx})">Sil</button></td>
+        </tr>`;
+    });
+
+    html += "</table>";
+    container.innerHTML = html;
+}
+
+function downloadFile(content, filename, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+}
+
+function exportApplicationsCSV() {
+    const applications = safeGetApplications();
+    if (applications.length === 0) {
+        alert("İndirilecek başvuru kaydı bulunmuyor.");
+        return;
+    }
+    const headers = ["Ad Soyad", "Öğrenci No", "Eğitim Düzeyi", "Bölüm", "Telefon", "İlgi Alanı", "Not", "Tarih"];
+    const rows = applications.map(a => [a.name, a.studentNo, a.degree, a.department, a.phone, a.interest, a.note || "", a.date]);
+    const csvContent = "\uFEFF" + [headers, ...rows]
+        .map(row => row.map(val => `"${String(val || '').replace(/"/g, '""')}"`).join(";"))
+        .join("\n");
+
+    downloadFile(csvContent, "caku_alternatif_enerji_basvurular.csv", "text/csv;charset=utf-8;");
+}
+
+function exportApplicationsJSON() {
+    const applications = safeGetApplications();
+    if (applications.length === 0) {
+        alert("Yedeklenecek başvuru kaydı bulunmuyor.");
+        return;
+    }
+    downloadFile(JSON.stringify(applications, null, 2), "caku_alternatif_enerji_basvurular.json", "application/json;charset=utf-8;");
+}
+
+function clearApplications() {
+    if (confirm("Tüm başvuru kayıtlarını silmek istediğinize emin misiniz?")) {
+        safeClearApplications();
+        renderApplications();
+    }
+}
+</script>
+
+</body>
+</html>
